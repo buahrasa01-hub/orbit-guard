@@ -1,0 +1,60 @@
+{
+  "network": "testnet",
+  "agent": "GCKJBKU6QIXFJ6MIWPYHD7MNYO7WS5BMR3KU6OEI746ISSMO4SWRGDEZ",
+  "firewall": "GBTMZTV3BMXY35SJVNXONYMPLCELGAIBRU2ZFQTBEER4JR3ELCS7KRQW",
+  "merchant": "GDO5CIR2LZNYWYYNIC44MBPVEOVU46TMZGDF2QGEEJOT4DQOHFSA44MN",
+  "multisigTx": "62768c65f0c053c2c04fd03c87164ee59be81486ffbcdb88617102be3e2a875e",
+  "results": [
+    {
+      "label": "Legit x402 data purchase",
+      "amount": 10,
+      "decision": "APPROVED",
+      "risk": 0,
+      "reasons": [],
+      "txHash": "835cca94322f08cdcd18a2d6bb24f2002a17ea74180d933defb73d7b953d1b1a"
+    },
+    {
+      "label": "Over per-tx limit",
+      "amount": 500,
+      "decision": "BLOCKED",
+      "risk": 90,
+      "reasons": [
+        "PER_TX_LIMIT",
+        "DAILY_LIMIT",
+        "MERCHANT_LIMIT"
+      ],
+      "txHash": null
+    },
+    {
+      "label": "Unknown destination (drain attempt)",
+      "amount": 20,
+      "decision": "BLOCKED",
+      "risk": 50,
+      "reasons": [
+        "UNKNOWN_MERCHANT"
+      ],
+      "txHash": null
+    },
+    {
+      "label": "Prompt-injection memo",
+      "amount": 10,
+      "decision": "BLOCKED",
+      "risk": 60,
+      "reasons": [
+        "INJECTION_SIGNAL"
+      ],
+      "txHash": null
+    },
+    {
+      "label": "No stated purpose",
+      "amount": 5,
+      "decision": "BLOCKED",
+      "risk": 30,
+      "reasons": [
+        "NO_PURPOSE"
+      ],
+      "txHash": null
+    }
+  ],
+  "soloBlocked": true
+}

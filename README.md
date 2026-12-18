@@ -53,6 +53,15 @@ transaction is rejected by the network for not meeting the threshold.
 Results (accounts, multisig tx, payment tx) are written to `demo-result.json`.
 Verify any hash at https://stellar.expert/explorer/testnet/
 
+
+## Verified on Stellar testnet (18 Dec 2026)
+
+- Agent account: `GCKJBKU6QIXFJ6MIWPYHD7MNYO7WS5BMR3KU6OEI746ISSMO4SWRGDEZ`
+- Firewall co-signer: `GBTMZTV3BMXY35SJVNXONYMPLCELGAIBRU2ZFQTBEER4JR3ELCS7KRQW`
+- Multisig arming tx: [`62768c65f0c053c2c04fd03c87164ee59be81486ffbcdb88617102be3e2a875e`](https://stellar.expert/explorer/testnet/tx/62768c65f0c053c2c04fd03c87164ee59be81486ffbcdb88617102be3e2a875e)
+- Co-signed payment tx: [`835cca94322f08cdcd18a2d6bb24f2002a17ea74180d933defb73d7b953d1b1a`](https://stellar.expert/explorer/testnet/tx/835cca94322f08cdcd18a2d6bb24f2002a17ea74180d933defb73d7b953d1b1a)
+- Agent-only payment attempt: rejected by the network (threshold not met)
+
 ## Architecture
 
 - `src/policy.js` — pure, deterministic policy engine (zero dependencies)
