@@ -1,0 +1,21 @@
+{
+  "name": "orbit-guard",
+  "version": "1.0.0",
+  "description": "Spend firewall for AI agents on Stellar: policy co-signer that blocks injection-driven payments",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "demo": "node src/demo.js",
+    "test": "node --test",
+    "start": "node src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "type": "module"
+}
