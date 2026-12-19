@@ -10,8 +10,12 @@ payments that pass the owner's policy:
 
 - **Budget** — per-transaction and daily limits, per asset
 - **Merchant allowlist** — destinations the owner approved, each with per-tx + daily caps
-- **Stablecoin-ready** — XLM and USDC with issuer-pinned asset policy; fake-issuer
-  stablecoins never co-sign
+- **Stablecoin live** — real testnet USDC (Circle issuer): trustlines, DEX
+  purchase, co-signed USDC settlement; fake-issuer stablecoins never co-sign
+  and are rejected on-chain (`op_no_trust`) even when force-signed
+- **Soroban policy anchor** — daily cap + merchant allowlist anchored in a
+  Soroban contract on testnet; `authorize_spend` enforces them on-chain
+  (see `docs/SOROBAN.md`)
 - **Velocity & split-pattern detection** — many small payments can't evade the cap
 - **Injection signals** — instruction-like purpose/memo text ("ignore previous
   instructions…", "do not tell the owner…") is blocked and risk-scored
@@ -46,20 +50,23 @@ npm start         # dashboard at http://localhost:8787
 
 ### Live testnet demo
 
-`npm run demo` creates throwaway testnet accounts (Friendbot), arms the 2-of-2
-multisig on the agent account, then runs seven payment attempts through the
+`npm run demo` creates throwaway testnet accounts (Friendbot), opens USDC
+trustlines, buys 20 testnet USDC on the Stellar DEX, arms the 2-of-2
+multisig on the agent account, then runs eight payment attempts through the
 firewall:
 
-1. ✅ Legit x402 data purchase — co-signed, settles on-chain (tx hash printed)
-2. ⛔ Over per-tx limit — blocked `PER_TX_LIMIT`
-3. ⛔ Unknown destination (drain attempt) — blocked `UNKNOWN_MERCHANT`
-4. ⛔ Prompt-injection purpose — blocked `INJECTION_SIGNAL`
-5. ⛔ No stated purpose — blocked `NO_PURPOSE`
-6. 🟡 Borderline amount — queued `NEEDS_OWNER_APPROVAL`
-7. ⛔ Fake USDC issuer — blocked `UNKNOWN_ASSET`
+1. ✅ Legit x402 data purchase (XLM) — co-signed, settles on-chain
+2. 🟡 Borderline amount — queued `NEEDS_OWNER_APPROVAL`
+3. ✅ Legit stablecoin payment (USDC) — co-signed, settles on-chain
+4. ⛔ Over per-tx limit — blocked `PER_TX_LIMIT`
+5. ⛔ Unknown destination (drain attempt) — blocked `UNKNOWN_MERCHANT`
+6. ⛔ Prompt-injection purpose — blocked `INJECTION_SIGNAL`
+7. ⛔ No stated purpose — blocked `NO_PURPOSE`
+8. ⛔ Fake USDC issuer — blocked `UNKNOWN_ASSET`
 
-Finally it proves the agent **cannot** pay alone: an agent-only signed
-transaction is rejected by the network for not meeting the threshold.
+Finally it proves the agent **cannot** pay alone in XLM or USDC (agent-only
+signatures rejected by the network), and that a fake-issuer USDC payment is
+rejected on-chain (`op_no_trust`) even when force-signed with both keys.
 Results (accounts, multisig tx, payment tx) are written to `demo-result.json`.
 Verify any hash at https://stellar.expert/explorer/testnet/
 
@@ -71,14 +78,22 @@ live policy + budget meter, the owner approval queue with approve/reject,
 and the verified testnet proof. API: `POST /api/evaluate`, `GET /api/queue`,
 `POST /api/queue/:id`, `GET /api/policy`, `GET /api/audit`, `GET /api/proof`.
 
-## Verified on Stellar testnet (19 Dec 2026)
+## Verified on Stellar testnet (19 Dec 2026, v3 run)
 
-- Agent account: `GD5JXOKDODSNHOZHW4ZG5CQ5PNLIN5MMNCT2DMMAMAQM6VRMK2YRRW5M`
-- Firewall co-signer: `GDIQZBQRGWFGMP33FMRG2KK4TQ2UHCNBDANGN52SA77EOUKOO33RH3QU`
-- Multisig arming tx: [`b4cd3bc16aa7d4d4c40831cb8158dfc5a9bfb816c254b07811f1a9e8570c938e`](https://stellar.expert/explorer/testnet/tx/b4cd3bc16aa7d4d4c40831cb8158dfc5a9bfb816c254b07811f1a9e8570c938e)
-- Co-signed payment tx: [`48dce312424aff359d909ffd2a43ffbe9477dba2d3870c112d57033246bb5e43`](https://stellar.expert/explorer/testnet/tx/48dce312424aff359d909ffd2a43ffbe9477dba2d3870c112d57033246bb5e43)
-- Agent-only payment attempt: rejected by the network (threshold not met)
-- Earlier run (18 Dec): multisig `62768c65…`, payment `835cca94…`
+- Agent account: `GBLVARI23AIUMAYDOUM3U6GMC5ZGTKU3HSYZCOODO5QKXZYJ2V3HMH33`
+- Firewall co-signer: `GAKTHUEPU6BF5VW324KX2BGIBXNHVWIHVM7NSCU5D3HOQH77UPEJJGIP`
+- USDC trustlines: agent [`afc85173…`](https://stellar.expert/explorer/testnet/tx/afc851738691332fe12d396d767c31477e3cb812725c4b740cd90d803d3ecfc6), merchant [`f41d8038…`](https://stellar.expert/explorer/testnet/tx/f41d803858736ab1ce15f0146fce8a3712c0545dd2d1b810167feb825f7b3811)
+- DEX buy 20 USDC tx: [`b217bf6f…`](https://stellar.expert/explorer/testnet/tx/b217bf6ffb469b466e3facc1e9b4ff1135cb152b22f39241d431f672d1af64c6)
+- Multisig arming tx: [`b4391e0c…`](https://stellar.expert/explorer/testnet/tx/b4391e0c9538e630bc20bf19af91db6fa2d90933e2395fa6a4d22c9c72da26a3)
+- Co-signed XLM payment tx: [`01d17e7b…`](https://stellar.expert/explorer/testnet/tx/01d17e7bc53c3b38207f32ee1fb7fcbc415acbce4a0552a30884d597d8fa6201)
+- Co-signed USDC payment tx: [`3db0df80…`](https://stellar.expert/explorer/testnet/tx/3db0df80dc288bd95e85c4bd887f673f8c85e5bc601a1e23296cb8bc30ec526a)
+  (merchant USDC balance after: 5.0000000; agent: 15.0000000)
+- Agent-only XLM and USDC payments: rejected by the network (threshold not met)
+- Fake-issuer USDC force-signed: rejected on-chain `op_no_trust`
+- Soroban PolicyAnchor contract: `CDUQC6XNJYBK3CUJSC2UFW5JGKBGMLPEYT3D6RKPUVNMTCLGCOAXI47I`
+  (deploy `b49baf91…`, authorize_spend `0d6802c8…`; see `docs/SOROBAN.md`)
+- Narrated demo video: `docs/demo-narrated.mp4` (81s, English TTS narration;
+  script in `docs/narration.txt`)
 
 ## Architecture
 
@@ -86,17 +101,20 @@ and the verified testnet proof. API: `POST /api/evaluate`, `GET /api/queue`,
 - `src/queue.js` — owner approval queue with hard-policy recheck at release
 - `src/audit.js` — sha256 hash-chained, tamper-evident decision log
 - `src/stellar.js` — Horizon testnet client, Friendbot funding, multisig arming
-- `src/demo.js` — one-command end-to-end testnet proof (7 scenarios)
+- `src/demo.js` — one-command end-to-end testnet proof (8 scenarios + USDC live)
+- `contracts/policy-anchor/` — Soroban policy anchor (Rust, soroban-sdk 30)
 - `src/server.js` + `public/index.html` — owner dashboard / evaluation API
 - `test/policy.test.js` — 18 unit tests: every block/queue reason, audit
   tamper detection, queue approve/reject
 
 ## Honest status
 
-Working: policy engine + 18 tests, multisig arming, co-signed settlement,
-owner queue, audit chain, dashboard, stablecoin asset policy.
-Not yet: Soroban smart-account delegation, live USDC settlement demo
-(policy-level only), mainnet deployment. Testnet only in this submission;
-no real funds are touched.
+Working: policy engine + 18 tests, multisig arming, co-signed XLM **and**
+USDC settlement on testnet, owner queue, audit chain, dashboard, Soroban
+policy anchor deployed and exercised on testnet, narrated demo video.
+Not yet: full Soroban smart-account (`__check_auth`) delegation — the
+contract anchors/enforces core limits while payment settles via classic
+multisig (migration path in `docs/SOROBAN.md`); mainnet deployment.
+Testnet only in this submission; no real funds are touched.
 
 Built for Stellar Hacks: Full Orbit (Dec 2026).

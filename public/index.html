@@ -67,7 +67,7 @@ passes the owner's policy.</p>
 <div class="grid">
 <div class="feat"><b>🔒 Network enforcement</b><p>2-of-2 multisig thresholds. Agent-only signatures are rejected by Stellar itself — proven on testnet.</p></div>
 <div class="feat"><b>🛡️ Injection-aware</b><p>Instruction-like purpose/memo text is blocked and risk-scored before any signature exists.</p></div>
-<div class="feat"><b>💵 Stablecoin-ready</b><p>Per-asset limits for XLM and USDC, issuer-pinned — fake-issuer stablecoins never co-sign.</p></div>
+<div class="feat"><b>💵 Stablecoin live</b><p>Real testnet USDC: trustlines, DEX buy, co-signed settlement — fake-issuer stablecoins never co-sign and are rejected on-chain.</p></div>
 <div class="feat"><b>🟡 Human in the loop</b><p>Borderline amounts queue for owner approval instead of auto-approving or hard-blocking.</p></div>
 <div class="feat"><b>🧾 Tamper-evident audit</b><p>Every decision is sha256 hash-chained; edit or delete one and verification fails.</p></div>
 <div class="feat"><b>⏱️ Velocity + split guard</b><p>Many small payments can't evade caps: rate, split-pattern, merchant daily caps, time windows.</p></div>
@@ -116,9 +116,13 @@ async function proof(){
  const d=await (await fetch('/api/proof')).json();
  if(!d.multisigTx){$('proof').textContent='Run npm run demo to generate testnet proof.';return;}
  const tx=h=>'<a href="https://stellar.expert/explorer/testnet/tx/'+h+'" target="_blank"><code>'+h.slice(0,20)+'…</code></a>';
- $('proof').innerHTML='Multisig arming tx: '+tx(d.multisigTx)+'<br>'+
-  d.results.map(r=>(r.decision==='APPROVED'?'✅':'⛔')+' '+r.label+' — '+r.decision+(r.txHash?' '+tx(r.txHash):'')+(r.reasons.length?' ('+r.reasons.join(', ')+')':'')).join('<br>')+
-  '<br>🔒 Agent-only payment: '+(d.soloBlocked?'rejected by network (threshold not met)':'NOT blocked');
+ $('proof').innerHTML=(d.usdcDexBuyTx?'USDC trustlines + DEX buy: '+tx(d.usdcDexBuyTx)+'<br>':'')+
+  'Multisig arming tx: '+tx(d.multisigTx)+'<br>'+
+  d.results.map(r=>(r.decision==='APPROVED'?'✅':r.decision==='NEEDS_OWNER_APPROVAL'?'🟡':'⛔')+' '+r.label+' — '+r.decision+(r.txHash?' '+tx(r.txHash):'')+(r.reasons.length?' ('+r.reasons.join(', ')+')':'')).join('<br>')+
+  '<br>🔒 Agent-only XLM: '+(d.soloBlocked?'rejected by network (threshold not met)':'NOT blocked')+
+  (d.soloUsdcBlocked?'<br>🔒 Agent-only USDC: rejected by network (threshold not met)':'')+
+  (d.fakeIssuerOnChainRejected?'<br>🔒 Fake-issuer USDC: rejected on-chain (op_no_trust) even when force-signed':'')+
+  (d.merchantBalances?'<br>Merchant balances: '+d.merchantBalances.map(b=>b.balance+' '+(b.asset==='XLM'?'XLM':'USDC')).join(' · '):'');
 }
 refresh();proof();
 </script></body></html>
