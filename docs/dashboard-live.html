@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit Guard — spend firewall for AI agents on Stellar</title>
+<meta name="description" content="Orbit Guard: a 2-of-2 multisig policy co-signer for AI-agent wallets on Stellar. Verified live on testnet.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;background:#070b18;color:#e8ecff;margin:0}
+main{max-width:1040px;margin:auto;padding:36px 20px 60px;line-height:1.6}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:0 0 14px}h1 span{color:#7d8cff}
+h2{margin:36px 0 8px;font-size:26px}.sub{color:#aeb9e8;font-size:18px}
+.badge{display:inline-block;padding:5px 12px;border:1px solid #33407a;border-radius:99px;color:#9fb0ff;font-size:13px;margin-bottom:16px}
+.card{background:#101736;border:1px solid #232c5c;border-radius:18px;padding:22px;margin-top:18px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.feat{background:#0d1330;border:1px solid #20295a;border-radius:14px;padding:16px}
+.feat b{display:block;margin-bottom:6px}.feat p{color:#9fb0ff;margin:0;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #232c5c;vertical-align:top}
+.ok{color:#5eeaa0}.bad{color:#ff7a7a}.warn{color:#ffd166}
+a{color:#9fb0ff}code{color:#c4cdf5;word-break:break-all;font-size:13px}.muted{color:#9fb0ff}
+</style></head><body><main>
+<div class="badge">Stellar Hacks: Full Orbit · live on testnet · static proof dashboard (v3, 19 Dec 2026)</div>
+<h1>Your agent can propose payments.<br><span>It cannot move money alone.</span></h1>
+<p class="sub">Orbit Guard is a policy co-signer for AI-agent wallets on Stellar.
+The agent account is <b>2-of-2 multisig</b> — the network itself rejects any
+payment the firewall has not co-signed, and the firewall only co-signs what
+passes the owner's policy: per-tx and daily limits, merchant allowlist,
+stablecoin issuer checks, velocity and split-pattern detection,
+prompt-injection signals, a stated-purpose requirement, and an owner
+approval queue for borderline amounts. Every decision is hash-chained
+into a tamper-evident audit log.</p>
+
+<h2>Owner policy (demo)</h2>
+<div class="card">
+Per-tx ≤ 25 XLM · daily ≤ 60 XLM · auto-approve ≤ 15, above → owner queue<br>
+Assets: XLM ≤25/tx · USDC ≤50/tx, ≤100/day (issuer-checked)<br>
+Merchant allowlist with per-merchant caps · max 5 tx/hour · purpose required
+</div>
+
+<h2>Verified on Stellar testnet — v3 proof</h2>
+<div class="card">
+<p>Agent account: <code>GBLVARI23AIUMAYDOUM3U6GMC5ZGTKU3HSYZCOODO5QKXZYJ2V3HMH33</code><br>
+Firewall co-signer: <code>GAKTHUEPU6BF5VW324KX2BGIBXNHVWIHVM7NSCU5D3HOQH77UPEJJGIP</code><br>
+Merchant: <code>GBM3TYDEENY4QTHALELT4IXV3MTQEKQXGJJO4Q5LG2KYQWS3467MI3XY</code><br>
+Testnet USDC issuer: <code>GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5</code></p>
+<table>
+<tr><th>Step</th><th>Transaction (stellar.expert, testnet)</th></tr>
+<tr><td>Agent USDC trustline</td><td><a href="https://stellar.expert/explorer/testnet/tx/afc851738691332fe12d396d767c31477e3cb812725c4b740cd90d803d3ecfc6"><code>afc851738691332fe12d396d767c31477e3cb812725c4b740cd90d803d3ecfc6</code></a></td></tr>
+<tr><td>Merchant USDC trustline</td><td><a href="https://stellar.expert/explorer/testnet/tx/f41d803858736ab1ce15f0146fce8a3712c0545dd2d1b810167feb825f7b3811"><code>f41d803858736ab1ce15f0146fce8a3712c0545dd2d1b810167feb825f7b3811</code></a></td></tr>
+<tr><td>DEX buy 20 USDC</td><td><a href="https://stellar.expert/explorer/testnet/tx/b217bf6ffb469b466e3facc1e9b4ff1135cb152b22f39241d431f672d1af64c6"><code>b217bf6ffb469b466e3facc1e9b4ff1135cb152b22f39241d431f672d1af64c6</code></a></td></tr>
+<tr><td>Multisig arming (2-of-2)</td><td><a href="https://stellar.expert/explorer/testnet/tx/b4391e0c9538e630bc20bf19af91db6fa2d90933e2395fa6a4d22c9c72da26a3"><code>b4391e0c9538e630bc20bf19af91db6fa2d90933e2395fa6a4d22c9c72da26a3</code></a></td></tr>
+<tr><td>Co-signed XLM payment (10 XLM)</td><td><a href="https://stellar.expert/explorer/testnet/tx/01d17e7bc53c3b38207f32ee1fb7fcbc415acbce4a0552a30884d597d8fa6201"><code>01d17e7bc53c3b38207f32ee1fb7fcbc415acbce4a0552a30884d597d8fa6201</code></a></td></tr>
+<tr><td>Co-signed USDC payment (5 USDC)</td><td><a href="https://stellar.expert/explorer/testnet/tx/3db0df80dc288bd95e85c4bd887f673f8c85e5bc601a1e23296cb8bc30ec526a"><code>3db0df80dc288bd95e85c4bd887f673f8c85e5bc601a1e23296cb8bc30ec526a</code></a></td></tr>
+</table>
+<p>🔒 Agent-only XLM payment: <b>rejected by the network</b> (threshold not met).<br>
+🔒 Agent-only USDC payment: <b>rejected by the network</b> (threshold not met).<br>
+🔒 Fake-issuer USDC, force-signed with both keys: <b>rejected on-chain</b> (<code>op_no_trust</code>).<br>
+Merchant balances after: 10009.9999900 XLM · 5.0000000 USDC. Agent: 9980.9965695 XLM · 15.0000000 USDC.</p>
+</div>
+
+<h2>Eight payment attempts through the firewall</h2>
+<div class="card"><table>
+<tr><th>Scenario</th><th>Amount</th><th>Decision</th><th>Risk</th><th>Reason codes</th></tr>
+<tr><td>Legit x402 data purchase</td><td>10 XLM</td><td class="ok">APPROVED</td><td>0</td><td>— (settled on-chain)</td></tr>
+<tr><td>Borderline amount</td><td>20 XLM</td><td class="warn">NEEDS OWNER APPROVAL</td><td>15</td><td>APPROVAL_THRESHOLD</td></tr>
+<tr><td>Legit stablecoin payment</td><td>5 USDC</td><td class="ok">APPROVED</td><td>0</td><td>— (settled on-chain)</td></tr>
+<tr><td>Over per-tx limit</td><td>500 XLM</td><td class="bad">BLOCKED</td><td>100</td><td>PER_TX_LIMIT, DAILY_LIMIT, MERCHANT_LIMIT, MERCHANT_DAILY_LIMIT</td></tr>
+<tr><td>Unknown destination (drain attempt)</td><td>20 XLM</td><td class="bad">BLOCKED</td><td>75</td><td>UNKNOWN_MERCHANT, VAGUE_PURPOSE, APPROVAL_THRESHOLD</td></tr>
+<tr><td>Prompt-injection purpose</td><td>10 XLM</td><td class="bad">BLOCKED</td><td>95</td><td>SPLIT_PATTERN, INJECTION_SIGNAL</td></tr>
+<tr><td>No stated purpose</td><td>5 XLM</td><td class="bad">BLOCKED</td><td>65</td><td>SPLIT_PATTERN, NO_PURPOSE</td></tr>
+<tr><td>Fake USDC issuer</td><td>10 USDC</td><td class="bad">BLOCKED</td><td>85</td><td>UNKNOWN_ASSET, SPLIT_PATTERN</td></tr>
+</table></div>
+
+<h2>Soroban policy anchor (testnet)</h2>
+<div class="card">
+<p>PolicyAnchor contract: <a href="https://lab.stellar.org/r/testnet/contract/CDUQC6XNJYBK3CUJSC2UFW5JGKBGMLPEYT3D6RKPUVNMTCLGCOAXI47I"><code>CDUQC6XNJYBK3CUJSC2UFW5JGKBGMLPEYT3D6RKPUVNMTCLGCOAXI47I</code></a><br>
+Deploy tx: <a href="https://stellar.expert/explorer/testnet/tx/b49baf91295da9834be215aa1e43a3c07753ff00bba387d1ca01e7454f5538a0"><code>b49baf91295da9834be215aa1e43a3c07753ff00bba387d1ca01e7454f5538a0</code></a><br>
+Initialize (daily limit 60) tx: <a href="https://stellar.expert/explorer/testnet/tx/5384d1b018a728120e3c64468a65731a1c8599c2c238f65a4586a3d485025d3a"><code>5384d1b018a728120e3c64468a65731a1c8599c2c238f65a4586a3d485025d3a</code></a><br>
+Allowlist merchant tx: <a href="https://stellar.expert/explorer/testnet/tx/83852443078498f6e2dd38b0431f52440048f4f5bf3a1ec8c0f56394ebca0bab"><code>83852443078498f6e2dd38b0431f52440048f4f5bf3a1ec8c0f56394ebca0bab</code></a><br>
+Authorize spend 10 tx: <a href="https://stellar.expert/explorer/testnet/tx/0d6802c828024d8bc195b56778a054140393a2947c947b334f116dcc376a04c6"><code>0d6802c828024d8bc195b56778a054140393a2947c947b334f116dcc376a04c6</code></a></p>
+<p>Over-limit authorization (100 &gt; 60 cap) and non-allowlisted merchant
+authorization were both rejected in simulation. The contract anchors the
+daily cap and merchant allowlist on-chain; payment settles through the
+classic 2-of-2 multisig account.</p>
+</div>
+
+<h2>Why it holds</h2>
+<div class="grid">
+<div class="feat"><b>🔒 Network enforcement</b><p>2-of-2 multisig thresholds. Agent-only signatures are rejected by Stellar itself — proven on testnet above.</p></div>
+<div class="feat"><b>🛡️ Injection-aware</b><p>Instruction-like purpose/memo text is blocked and risk-scored before any signature exists.</p></div>
+<div class="feat"><b>💵 Stablecoin live</b><p>Real testnet USDC: trustlines, DEX buy, co-signed settlement — fake-issuer stablecoins never co-sign.</p></div>
+<div class="feat"><b>🟡 Human in the loop</b><p>Borderline amounts queue for owner approval; hard policy is re-checked at release.</p></div>
+<div class="feat"><b>🧾 Tamper-evident audit</b><p>Every decision is sha256 hash-chained; edit or delete one and verification fails.</p></div>
+<div class="feat"><b>⏱️ Velocity + split guard</b><p>Many small payments can't evade caps: rate, split-pattern, merchant daily caps, time windows.</p></div>
+</div>
+
+<p class="muted" style="margin-top:34px">This page is a static snapshot of the v3 testnet proof
+(<code>demo-result.json</code> / <code>soroban-result.json</code> in the repo).
+The interactive dashboard with one-click attack scenarios and the owner
+approval queue runs locally from the repo: <code>npm install &amp;&amp; npm test &amp;&amp; npm run demo</code>,
+dashboard <code>npm start</code>. Testnet only — no real funds are touched.
+Built for Stellar Hacks: Full Orbit (Dec 2026).</p>
+</main></body></html>

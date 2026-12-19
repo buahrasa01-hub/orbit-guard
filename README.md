@@ -13,9 +13,20 @@ payments that pass the owner's policy:
 - **Stablecoin live** — real testnet USDC (Circle issuer): trustlines, DEX
   purchase, co-signed USDC settlement; fake-issuer stablecoins never co-sign
   and are rejected on-chain (`op_no_trust`) even when force-signed
+- **Soroban smart account** — full custom account (`__check_auth`): the
+  agent session key can only authorize SAC transfers to allowlisted
+  merchants within per-tx/daily caps before session expiry, enforced in
+  the account's own auth on testnet (contract
+  `CAQOFJ2LQFAU2CCXFM2JNFBV4O4V24YMCXPANJU2J7FWK3NWAWMY2JAK`, proof in
+  `smart-account-result.json`, see `contracts/smart-account/`)
 - **Soroban policy anchor** — daily cap + merchant allowlist anchored in a
   Soroban contract on testnet; `authorize_spend` enforces them on-chain
   (see `docs/SOROBAN.md`)
+- **Live dashboard** — https://orbit-guard-buahrasa01.vercel.app/
+- **Audited policy engine** — 165 tests incl. 144 attack cases + seeded
+  fuzz invariants; audit found and fixed 6 policy bug classes
+  (amount coercion, asset case/issuer spoofing, injection-text evasion,
+  history-cap poisoning, malformed-field crashes)
 - **Velocity & split-pattern detection** — many small payments can't evade the cap
 - **Injection signals** — instruction-like purpose/memo text ("ignore previous
   instructions…", "do not tell the owner…") is blocked and risk-scored
@@ -43,7 +54,7 @@ enforcement is by the network, not by trusting the agent's software.
 
 ```bash
 npm install
-npm test          # policy + audit + queue unit tests (18)
+npm test          # policy + audit + queue + attack + fuzz tests (165)
 npm run demo      # live Stellar testnet demo (see below)
 npm start         # dashboard at http://localhost:8787
 ```

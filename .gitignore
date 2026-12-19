@@ -1,3 +1,5 @@
 node_modules/
 .github/
 contracts/policy-anchor/target/
+contracts/smart-account/target/
+contracts/smart-account/test_snapshots/

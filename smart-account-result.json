@@ -1,0 +1,61 @@
+{
+  "network": "testnet",
+  "contract": "CAQOFJ2LQFAU2CCXFM2JNFBV4O4V24YMCXPANJU2J7FWK3NWAWMY2JAK",
+  "contractExplorer": "https://lab.stellar.org/r/testnet/contract/CAQOFJ2LQFAU2CCXFM2JNFBV4O4V24YMCXPANJU2J7FWK3NWAWMY2JAK",
+  "source": "contracts/smart-account/src/lib.rs",
+  "wasmBytes": 10144,
+  "tokenSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "owner": "GDLRUZTTDLE2YBUXZVA6VAFTAQF2VD76HRPN3H4XCG5PQF6BFECCCMBK",
+  "agentPubkey": "GBU3356IBAHX2KZG6VOM36HLJ47SZMTESH7NLJXIDC6ZMPM2XERMS257",
+  "merchant": "GDFT7WCFOEDDQXFFPTL26WSU3O36VHF4DRXEC2EHKORMMHF5KQLXTZG5",
+  "stranger": "GC6223BKCRNYOKBHSTCXBCVUIZ5IMEMH63YHZUEHBZ7IW52JMRKDXWYK",
+  "perTxCapStroops": "100000000",
+  "dailyCapStroops": "150000000",
+  "expiryUnix": 1798258666,
+  "uploadTx": "9b13dd5576dde517375a3427ebc9d884fea2897138570b2c80f13d5bbba44101",
+  "deployTx": "5c0318d14411a109efb97b85bf9e83a1421bd9382866076988cc74bcb237e7e5",
+  "setMerchantTx": "95219e170049d472c6beefb66c56339a1de81bac9d8be69396ed44c08f74b0da",
+  "fundTx": "11b18f542378bae58145a5a7319d5512cfd8ed2154c14d87258619dbd3bb9cf2",
+  "validTransferTx": "03eb4030d0a9894c967de0eba9aeb0660e75eb841873d29cdb23833286b50b8d",
+  "validTransfer2Tx": "ce3d449aee4c99eb6a5e218da0afbf481e999d27dce3a9ae59e8f347c9ed2d31",
+  "overPerTxCap": {
+    "label": "over-per-tx-11xlm",
+    "ok": false,
+    "stage": "enforce-sim",
+    "hash": "953e8eb3c87b6b5afc6317cc03f03211d1908ba7b0a5d69099ce8ca37861503c",
+    "status": "FAILED",
+    "error": "HostError: Error(Auth, InvalidAction)"
+  },
+  "unknownMerchant": {
+    "label": "unknown-merchant-1xlm",
+    "ok": false,
+    "stage": "enforce-sim",
+    "hash": null,
+    "status": null,
+    "error": "HostError: Error(Auth, InvalidAction)"
+  },
+  "wrongSignature": {
+    "label": "wrong-signature-1xlm",
+    "ok": false,
+    "stage": "enforce-sim",
+    "hash": "055ea188e1446ca431eab17a28c8a73ff4b50f005dd151eae81b9cef003f6c6b",
+    "status": "FAILED",
+    "error": "HostError: Error(Auth, InvalidAction)"
+  },
+  "overDailyCap": {
+    "label": "over-daily-1xlm",
+    "ok": false,
+    "stage": "enforce-sim",
+    "hash": "d9ba7615b3ccc24c35c1941df2cd7bad7d5304a6f3185d102c3be28169a0a3d6",
+    "status": "FAILED",
+    "error": "HostError: Error(Auth, InvalidAction)"
+  },
+  "balances": {
+    "smartAccountStroops": "850000000",
+    "merchantStroops": "100150000000",
+    "strangerStroops": "100000000000",
+    "spentTodayStroops": "150000000",
+    "isMerchant": true,
+    "isStrangerMerchant": false
+  }
+}
