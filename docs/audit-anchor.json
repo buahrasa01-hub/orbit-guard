@@ -1,0 +1,4 @@
+{
+  "note": "Publish anchor() output {entries,head} outside the log writer's control (this git-committed file is the demo example); verifyAgainstAnchor detects tail truncation.",
+  "demoProofSha256": "a0dc5e61cfdf422b6bcf3b53899ae3b65f892c75a4abef1d8abffbd0615be26e"
+}

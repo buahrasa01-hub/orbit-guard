@@ -23,10 +23,11 @@ payments that pass the owner's policy:
   Soroban contract on testnet; `authorize_spend` enforces them on-chain
   (see `docs/SOROBAN.md`)
 - **Live dashboard** — https://orbit-guard-buahrasa01.vercel.app/
-- **Audited policy engine** — 166 tests incl. 144 attack cases + seeded
-  fuzz invariants; audit found and fixed 6 policy bug classes
+- **Audited policy engine** — 168 tests incl. 144 attack cases + seeded
+  fuzz invariants; audit found and fixed 7 policy bug classes
   (amount coercion, asset case/issuer spoofing, injection-text evasion,
-  history-cap poisoning, malformed-field crashes)
+  history-cap poisoning, malformed-field crashes, approval-queue
+  aliasing/TOCTOU)
 - **Velocity & split-pattern detection** — many small payments can't evade the cap
 - **Injection signals** — instruction-like purpose/memo text ("ignore previous
   instructions…", "do not tell the owner…") is blocked and risk-scored
@@ -114,18 +115,26 @@ and the verified testnet proof. API: `POST /api/evaluate`, `GET /api/queue`,
 - `src/stellar.js` — Horizon testnet client, Friendbot funding, multisig arming
 - `src/demo.js` — one-command end-to-end testnet proof (8 scenarios + USDC live)
 - `contracts/policy-anchor/` — Soroban policy anchor (Rust, soroban-sdk 30)
+- `contracts/smart-account/` — Soroban smart account (`__check_auth`)
 - `src/server.js` + `public/index.html` — owner dashboard / evaluation API
-- `test/policy.test.js` — 18 unit tests: every block/queue reason, audit
-  tamper detection, queue approve/reject
+- `test/` — 168 tests: policy, 144 attack cases, seeded fuzz invariants,
+  audit tamper detection, queue approve/reject
 
 ## Honest status
 
-Working: policy engine + 18 tests, multisig arming, co-signed XLM **and**
-USDC settlement on testnet, owner queue, audit chain, dashboard, Soroban
-policy anchor deployed and exercised on testnet, narrated demo video.
-Not yet: full Soroban smart-account (`__check_auth`) delegation — the
-contract anchors/enforces core limits while payment settles via classic
-multisig (migration path in `docs/SOROBAN.md`); mainnet deployment.
+Working: audited policy engine (168 tests), multisig arming, co-signed XLM
+**and** USDC settlement on testnet, owner queue, audit chain, live
+dashboard, Soroban policy anchor **and** full Soroban smart account
+(`__check_auth`) deployed and exercised on testnet (valid transfer settles;
+over-cap, unknown-merchant, wrong-signer and over-daily attempts are
+rejected in auth — proof in `smart-account-result.json`), narrated demo
+video.
+Not yet: mainnet deployment (readiness in `docs/MAINNET.md`); CI badge —
+workflow written, local CI proven (`docs/CI.md`), Actions push blocked
+by token scope. Audit-log tail truncation is detected via external
+anchor (`anchor()`/`verifyAgainstAnchor()`, `docs/audit-anchor.json`).
+Dashboard is interactive client-side on the static deploy. Demo v5:
+`docs/demo-v5.mp4` (smart-account segment captioned).
 Testnet only in this submission; no real funds are touched.
 
 Built for Stellar Hacks: Full Orbit (Dec 2026).

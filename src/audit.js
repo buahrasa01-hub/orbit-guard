@@ -19,6 +19,18 @@ export class AuditLog {
     this.entries.push(entry);
     return entry;
   }
+  // External anchor: publish {entries, head} somewhere the log writer
+  // cannot rewrite (git commit, on-chain memo, signed release). Tail
+  // truncation then fails verifyAgainstAnchor even though the shortened
+  // chain is internally consistent.
+  anchor() { return { entries: this.entries.length, head: this.lastHash }; }
+  verifyAgainstAnchor(anchor) {
+    const v = this.verify();
+    if (!v.ok) return v;
+    if (!anchor || anchor.entries !== this.entries.length || anchor.head !== this.lastHash)
+      return { ok: false, reason: "ANCHOR_MISMATCH", expected: anchor, actual: this.anchor() };
+    return { ok: true, entries: this.entries.length, head: this.lastHash, anchored: true };
+  }
   verify() {
     let prev = "GENESIS";
     for (const e of this.entries) {
