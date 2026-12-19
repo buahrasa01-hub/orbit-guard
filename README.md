@@ -55,7 +55,7 @@ enforcement is by the network, not by trusting the agent's software.
 
 ```bash
 npm install
-npm test          # policy + audit + queue + attack + fuzz tests (166)
+npm test          # policy + audit + queue + attack + fuzz tests (168)
 npm run demo      # live Stellar testnet demo (see below)
 npm start         # dashboard at http://localhost:8787
 ```
@@ -90,7 +90,7 @@ live policy + budget meter, the owner approval queue with approve/reject,
 and the verified testnet proof. API: `POST /api/evaluate`, `GET /api/queue`,
 `POST /api/queue/:id`, `GET /api/policy`, `GET /api/audit`, `GET /api/proof`.
 
-## Verified on Stellar testnet (19 Dec 2026, v3 run)
+## Verified on Stellar testnet (19 Dec 2026; fresh v6 demo run hashes in `demo-result.json`, v3 run below)
 
 - Agent account: `GBLVARI23AIUMAYDOUM3U6GMC5ZGTKU3HSYZCOODO5QKXZYJ2V3HMH33`
 - Firewall co-signer: `GAKTHUEPU6BF5VW324KX2BGIBXNHVWIHVM7NSCU5D3HOQH77UPEJJGIP`
@@ -104,7 +104,7 @@ and the verified testnet proof. API: `POST /api/evaluate`, `GET /api/queue`,
 - Fake-issuer USDC force-signed: rejected on-chain `op_no_trust`
 - Soroban PolicyAnchor contract: `CDUQC6XNJYBK3CUJSC2UFW5JGKBGMLPEYT3D6RKPUVNMTCLGCOAXI47I`
   (deploy `b49baf91…`, authorize_spend `0d6802c8…`; see `docs/SOROBAN.md`)
-- Narrated demo video: `docs/demo-narrated.mp4` (81s, English TTS narration;
+- Narrated demo video: `docs/demo-v6.mp4` (96s, full English TTS narration incl. smart-account segment;
   script in `docs/narration.txt`)
 
 ## Architecture
@@ -133,8 +133,8 @@ Not yet: mainnet deployment (readiness in `docs/MAINNET.md`); CI badge —
 workflow written, local CI proven (`docs/CI.md`), Actions push blocked
 by token scope. Audit-log tail truncation is detected via external
 anchor (`anchor()`/`verifyAgainstAnchor()`, `docs/audit-anchor.json`).
-Dashboard is interactive client-side on the static deploy. Demo v5:
-`docs/demo-v5.mp4` (smart-account segment captioned).
+Dashboard is interactive client-side on the static deploy. Demo v6:
+`docs/demo-v6.mp4` (96s, fully narrated incl. smart-account segment).
 Testnet only in this submission; no real funds are touched.
 
 Built for Stellar Hacks: Full Orbit (Dec 2026).

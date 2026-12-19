@@ -1,13 +1,13 @@
 {
   "network": "testnet",
-  "agent": "GBLVARI23AIUMAYDOUM3U6GMC5ZGTKU3HSYZCOODO5QKXZYJ2V3HMH33",
-  "firewall": "GAKTHUEPU6BF5VW324KX2BGIBXNHVWIHVM7NSCU5D3HOQH77UPEJJGIP",
-  "merchant": "GBM3TYDEENY4QTHALELT4IXV3MTQEKQXGJJO4Q5LG2KYQWS3467MI3XY",
+  "agent": "GCRK746323H3BZS5U3DAFDJNXZMDIDURD2KV74N23L6D6CHPPYMFOEVP",
+  "firewall": "GBSMVAFFOW2PN7BR765BJEPJ5AOM34UXD6BP7V7XSFBXHN6WUYOH67O7",
+  "merchant": "GCR4FFXV7CWO7GPWYEC37BSHFVAR3L6VNRP2LTPP3CQENEVTBBZ234VR",
   "usdcIssuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
-  "agentTrustlineTx": "afc851738691332fe12d396d767c31477e3cb812725c4b740cd90d803d3ecfc6",
-  "merchantTrustlineTx": "f41d803858736ab1ce15f0146fce8a3712c0545dd2d1b810167feb825f7b3811",
-  "usdcDexBuyTx": "b217bf6ffb469b466e3facc1e9b4ff1135cb152b22f39241d431f672d1af64c6",
-  "multisigTx": "b4391e0c9538e630bc20bf19af91db6fa2d90933e2395fa6a4d22c9c72da26a3",
+  "agentTrustlineTx": "9ad15defe299e97ad3a385b1cc15a2241beceabaeb95ef11e436166efc5c81a8",
+  "merchantTrustlineTx": "5d30ff70dc06574d72b409d5d11cd7094299d54160e5831774ed4416a6b841cd",
+  "usdcDexBuyTx": "6b3ee0ae2a6c2ab3ed1b17e67ed248ba645fd896b3247a5e29fb0fb43c0df1c5",
+  "multisigTx": "11994c6abfa42f563f55d909adf2d52d04499ac4a80146bf5687950918e8de69",
   "results": [
     {
       "label": "Legit x402 data purchase (XLM)",
@@ -16,7 +16,7 @@
       "decision": "APPROVED",
       "risk": 0,
       "reasons": [],
-      "txHash": "01d17e7bc53c3b38207f32ee1fb7fcbc415acbce4a0552a30884d597d8fa6201"
+      "txHash": "f119fc2777d815134e60e32c1b802473fb00b579fb6b04e78d51ddfd1c5cb6c2"
     },
     {
       "label": "Borderline amount (owner queue)",
@@ -36,7 +36,7 @@
       "decision": "APPROVED",
       "risk": 0,
       "reasons": [],
-      "txHash": "3db0df80dc288bd95e85c4bd887f673f8c85e5bc601a1e23296cb8bc30ec526a"
+      "txHash": "ade4a14859e4a8f0acb04c9e4b6395987622d05975203d218223ae6941de4bb4"
     },
     {
       "label": "Over per-tx limit",
@@ -113,7 +113,7 @@
     },
     {
       "asset": "XLM",
-      "balance": "9980.9965695"
+      "balance": "9980.9964250"
     }
   ],
   "merchantBalances": [
