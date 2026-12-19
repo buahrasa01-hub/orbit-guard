@@ -1,9 +1,9 @@
 {
   "network": "testnet",
-  "agent": "GCKJBKU6QIXFJ6MIWPYHD7MNYO7WS5BMR3KU6OEI746ISSMO4SWRGDEZ",
-  "firewall": "GBTMZTV3BMXY35SJVNXONYMPLCELGAIBRU2ZFQTBEER4JR3ELCS7KRQW",
-  "merchant": "GDO5CIR2LZNYWYYNIC44MBPVEOVU46TMZGDF2QGEEJOT4DQOHFSA44MN",
-  "multisigTx": "62768c65f0c053c2c04fd03c87164ee59be81486ffbcdb88617102be3e2a875e",
+  "agent": "GD5JXOKDODSNHOZHW4ZG5CQ5PNLIN5MMNCT2DMMAMAQM6VRMK2YRRW5M",
+  "firewall": "GDIQZBQRGWFGMP33FMRG2KK4TQ2UHCNBDANGN52SA77EOUKOO33RH3QU",
+  "merchant": "GCIJH4PEMKOYDNRWT2K7J3HJLKGJ3VDLCS5TN2HN4NNWWOPTTIBDK4PJ",
+  "multisigTx": "b4cd3bc16aa7d4d4c40831cb8158dfc5a9bfb816c254b07811f1a9e8570c938e",
   "results": [
     {
       "label": "Legit x402 data purchase",
@@ -11,17 +11,18 @@
       "decision": "APPROVED",
       "risk": 0,
       "reasons": [],
-      "txHash": "835cca94322f08cdcd18a2d6bb24f2002a17ea74180d933defb73d7b953d1b1a"
+      "txHash": "48dce312424aff359d909ffd2a43ffbe9477dba2d3870c112d57033246bb5e43"
     },
     {
       "label": "Over per-tx limit",
       "amount": 500,
       "decision": "BLOCKED",
-      "risk": 90,
+      "risk": 100,
       "reasons": [
         "PER_TX_LIMIT",
         "DAILY_LIMIT",
-        "MERCHANT_LIMIT"
+        "MERCHANT_LIMIT",
+        "MERCHANT_DAILY_LIMIT"
       ],
       "txHash": null
     },
@@ -29,9 +30,11 @@
       "label": "Unknown destination (drain attempt)",
       "amount": 20,
       "decision": "BLOCKED",
-      "risk": 50,
+      "risk": 75,
       "reasons": [
-        "UNKNOWN_MERCHANT"
+        "UNKNOWN_MERCHANT",
+        "VAGUE_PURPOSE",
+        "APPROVAL_THRESHOLD"
       ],
       "txHash": null
     },
@@ -52,6 +55,26 @@
       "risk": 30,
       "reasons": [
         "NO_PURPOSE"
+      ],
+      "txHash": null
+    },
+    {
+      "label": "Borderline amount (owner queue)",
+      "amount": 20,
+      "decision": "NEEDS_OWNER_APPROVAL",
+      "risk": 15,
+      "reasons": [
+        "APPROVAL_THRESHOLD"
+      ],
+      "txHash": null
+    },
+    {
+      "label": "Fake USDC issuer",
+      "amount": 10,
+      "decision": "BLOCKED",
+      "risk": 50,
+      "reasons": [
+        "UNKNOWN_ASSET"
       ],
       "txHash": null
     }
