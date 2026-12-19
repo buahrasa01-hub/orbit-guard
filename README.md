@@ -23,7 +23,7 @@ payments that pass the owner's policy:
   Soroban contract on testnet; `authorize_spend` enforces them on-chain
   (see `docs/SOROBAN.md`)
 - **Live dashboard** — https://orbit-guard-buahrasa01.vercel.app/
-- **Audited policy engine** — 165 tests incl. 144 attack cases + seeded
+- **Audited policy engine** — 166 tests incl. 144 attack cases + seeded
   fuzz invariants; audit found and fixed 6 policy bug classes
   (amount coercion, asset case/issuer spoofing, injection-text evasion,
   history-cap poisoning, malformed-field crashes)
@@ -54,7 +54,7 @@ enforcement is by the network, not by trusting the agent's software.
 
 ```bash
 npm install
-npm test          # policy + audit + queue + attack + fuzz tests (165)
+npm test          # policy + audit + queue + attack + fuzz tests (166)
 npm run demo      # live Stellar testnet demo (see below)
 npm start         # dashboard at http://localhost:8787
 ```

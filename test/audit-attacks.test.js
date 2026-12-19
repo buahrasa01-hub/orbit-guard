@@ -418,3 +418,20 @@ test("audit: tail truncation changes head (anchor head externally)", () => {
 });
 test("audit: sequence numbers are contiguous from 1", () =>
   assert.deepEqual(seededLog().entries.map(e => e.seq), [1, 2, 3]));
+
+test("REGRESSION queue aliasing: mutating request after enqueue cannot change release", async () => {
+  const { ApprovalQueue } = await import("../src/queue.js");
+  const { evaluatePayment } = await import("../src/policy.js");
+  const policy = { perTxLimit: 50, dailyLimit: 100, maxTxPerHour: 10, requirePurpose: true,
+    approvalThreshold: 15, merchants: [{ address: "GMERCHANT" }],
+    assets: [{ code: "XLM", perTxLimit: 50, dailyLimit: 100 }] };
+  const request = { amount: 20, asset: "XLM", destination: "GMERCHANT", purpose: "pay for data feed" };
+  const verdict = evaluatePayment(policy, request, []);
+  const q = new ApprovalQueue();
+  const item = q.enqueue(request, verdict);
+  request.amount = 49; request.destination = "GATTACKER";
+  const res = q.decide(item.id, true, policy, []);
+  assert.equal(res.ok, true);
+  assert.equal(res.item.request.amount, 20);
+  assert.equal(res.item.request.destination, "GMERCHANT");
+});

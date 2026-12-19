@@ -7,7 +7,11 @@ export class ApprovalQueue {
   constructor() { this.items = new Map(); this.seq = 0; }
   enqueue(request, verdict, at = Date.now()) {
     const id = `q${++this.seq}`;
-    const item = { id, request, verdict, status: "PENDING", enqueuedAt: at };
+    // Deep-clone + freeze: the owner approves exactly what was queued.
+    // Mutating the caller's request object after enqueue (amount/asset/
+    // destination swap) must never change what gets released.
+    const frozenRequest = Object.freeze(structuredClone(request));
+    const item = { id, request: frozenRequest, verdict: structuredClone(verdict), status: "PENDING", enqueuedAt: at };
     this.items.set(id, item);
     return item;
   }
